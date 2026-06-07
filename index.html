@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Babygirl ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow-y:auto;
+height:100vh;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#ffc3a0);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:1s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:scale(.8);
+}
+
+.title{
+font-family:'Great Vibes',cursive;
+font-size:5rem;
+text-shadow:0 0 20px rgba(255,255,255,.8);
+margin-bottom:15px;
+text-align:center;
+}
+
+.subtitle{
+font-size:1.3rem;
+margin-bottom:20px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+}
+
+button{
+padding:15px 35px;
+font-size:1.1rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.yes{
+background:#ff2e7a;
+color:white;
+box-shadow:0 0 25px #ff2e7a;
+}
+
+.no{
+background:white;
+color:#ff2e7a;
+}
+
+.message{
+font-family:'Great Vibes',cursive;
+font-size:3rem;
+margin-bottom:25px;
+text-align:center;
+text-shadow:0 0 15px white;
+}
+
+/* ⭐ ONLY FIXED: KITTY CENTER + BIGGER + LOCAL */
+.kitty{
+width:420px;
+height:420px;
+object-fit:contain;
+display:none;
+margin:15px auto;
+filter:drop-shadow(0 0 20px white);
+}
+
+.music-btn{
+position:absolute;
+top:20px;
+right:20px;
+z-index:999;
+background:white;
+color:#ff2e7a;
+}
+
+.big-heart{
+font-size:260px;
+cursor:pointer;
+animation:heartbeat 1s infinite;
+filter:drop-shadow(0 0 30px red);
+position:relative;
+}
+
+@keyframes heartbeat{
+0%{
+transform:scale(1)
+}
+25%{
+transform:scale(1.1)
+}
+50%{
+transform:scale(1)
+}
+75%{
+transform:scale(1.15)
+}
+100%{
+transform:scale(1)
+}
+}
+
+.heart-text{
+position:absolute;
+width:220px;
+text-align:center;
+font-weight:bold;
+font-size:22px;
+color:white;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.burst{
+animation:burst 1.5s forwards;
+}
+
+@keyframes burst{
+0%{
+transform:scale(1);
+opacity:1;
+}
+50%{
+transform:scale(2);
+}
+100%{
+transform:scale(0);
+opacity:0;
+}
+}
+
+.final-card{
+width:85%;
+max-width:900px;
+padding:40px;
+border-radius:30px;
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,.15);
+border:1px solid rgba(255,255,255,.3);
+box-shadow:0 0 40px rgba(255,255,255,.3);
+}
+
+.final-title{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+text-align:center;
+margin-bottom:25px;
+}
+
+#typewriter{
+font-size:1.25rem;
+line-height:2;
+white-space:pre-wrap;
+}
+
+.highlight{
+color:#ff2e7a;
+font-weight:700;
+text-shadow:
+0 0 10px #ff2e7a,
+0 0 20px #ff2e7a,
+0 0 35px #ff2e7a;
+}
+
+.heart{
+position:absolute;
+color:white;
+animation:float 10s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:confetti 8s linear infinite;
+}
+
+@keyframes confetti{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgMusic" loop autoplay>
+<source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+
+<div id="hearts"></div>
+<div id="confetti"></div>
+
+<!-- PAGE 1 -->
+
+<div class="screen" id="page1">
+
+<div class="message" id="topMessage">
+Do You Love Me? ❤️
+</div>
+
+<img id="kitty" class="kitty" src="">
+
+<div class="buttons">
+<button class="yes" onclick="goHeart()">YES 💖</button>
+<button class="no" id="noBtn">NO 🙈</button>
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="screen hidden" id="page2">
+
+<div class="title">
+You're My Heart ❤️
+</div>
+
+<div style="position:relative">
+
+<div class="big-heart" id="heart" onclick="openHeart()">
+❤️
+</div>
+
+<div class="heart-text">
+CLICK TO SEE INSIDE BABYGIRL 💖
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="screen hidden" id="page3">
+
+<div class="final-card">
+
+<div class="final-title">
+For My Babygirl ❤️
+</div>
+
+<div id="typewriter"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ⭐ ONLY AUDIO FIX (REPLACED SYSTEM) */
+const music = document.getElementById("bgMusic");
+
+function startMusic() {
+music.play().catch(err => {
+console.log("Audio blocked:", err);
+});
+}
+
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
+
+function toggleMusic() {
+if (music.paused) {
+music.play().catch(err => console.log(err));
+} else {
+music.pause();
+}
+}
+/* ensure user gesture starts audio */
+document.body.addEventListener("click", startMusic, {once:true});
+
+/* toggle button */
+function toggleMusic(){
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+
+/* hearts */
+for(let i=0;i<40;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(10+Math.random()*30)+"px";
+h.style.animationDuration=(5+Math.random()*10)+"s";
+document.body.appendChild(h);
+}
+
+/* confetti */
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.background=["#ff2e7a","#ffd700","#00ffff","#ffffff"][Math.floor(Math.random()*4)];
+c.style.animationDuration=(4+Math.random()*6)+"s";
+document.body.appendChild(c);
+}
+
+/* NO BUTTON LOGIC (UNCHANGED) */
+let noCount=0;
+
+const noBtn=document.getElementById("noBtn");
+const kitty=document.getElementById("kitty");
+const topMessage=document.getElementById("topMessage");
+
+noBtn.addEventListener("click",()=>{
+
+noCount++;
+
+kitty.style.display="block";
+
+if(noCount===1){
+topMessage.innerHTML="Are you sure sweetheart? 🥺";
+kitty.src="sad.gif";
+}
+else if(noCount===2){
+topMessage.innerHTML="Sayyy Yesss 😾";
+kitty.src="angry.gif";
+}
+else{
+topMessage.innerHTML="You don't have an option 😏<br>You're stuck with me hehe❤️";
+noBtn.style.display="none";
+}
+
+});
+
+function goHeart(){
+document.getElementById("page1").classList.add("hidden");
+
+setTimeout(()=>{
+document.getElementById("page2").classList.remove("hidden");
+},800);
+}
+
+function openHeart(){
+
+const heart=document.getElementById("heart");
+
+heart.classList.add("burst");
+
+setTimeout(()=>{
+
+document.getElementById("page2").classList.add("hidden");
+
+setTimeout(()=>{
+
+document.getElementById("page3").classList.remove("hidden");
+
+typeMessage();
+
+},700);
+
+},1500);
+}
+
+const text=`
+Babyyy Tanishi,
+
+I LOVE YOU sooo much ❤️
+Tumne mujhe maaf kar diya,
+thank youuuu uske liye 💕
+
+I LOVE YOU a lottttttt meri jaaannnn ❤️
+
+Aur only you.
+
+Ab bakwas mt kariyo huh,
+ki breakup wagera 😤
+
+Tu meri jaan hai,
+thik hai? ❤️
+
+Ghrse bhagiyo mt 😭
+
+Sab thik ho jayegaaaa ✨
+
+Okay babygirlll 💕
+
+I LOVE YOU a lot ❤️
+
+Aur ye bnane se mera time waste nhi hota 😌
+
+Shut up huh 😘
+
+`;
+
+function typeMessage(){
+
+let i=0;
+
+const target=document.getElementById("typewriter");
+
+let timer=setInterval(()=>{
+
+target.innerHTML=text.substring(0,i).replaceAll(
+"I LOVE YOU",
+'<span class="highlight">I LOVE YOU</span>'
+);
+
+i++;
+
+if(i>text.length){
+clearInterval(timer);
+}
+
+},40);
+}
+
+</script>
+
+</body>
+</html>
